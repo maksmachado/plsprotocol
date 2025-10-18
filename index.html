@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S.I.M. — Sistema de Inversão Mental</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    .body-1 {
+      background: #0a0a0a;
+      color: #e2e2e2;
+      font-family: 'Courier New', monospace;
+    }
+    .bg-radial {
+      background: radial-gradient(circle at top left, #4b0082, #000);
+    }
+    .glitch {
+      color: #f00;
+      text-shadow: 1px 0 #0ff, -1px 0 #0f0;
+    }
+    .glow {
+      text-shadow: 0 0 5px #0ff, 0 0 10px #0ff;
+    }
+    .hidden { display: none; }
+    .frame {
+      border: 2px dashed #ff0000;
+      padding: 1rem;
+      margin-bottom: 2rem;
+      background: rgba(255, 0, 0, 0.1);
+    }
+    .checkpoint {
+      background: #111111;
+      border: 2px solid #550000;
+      padding: 2rem;
+      margin-top: 2rem;
+      max-width: 600px;
+      border-radius: 0.5rem;
+      box-shadow: 0 0 20px #ff0000aa;
+    }
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem;
+      background: #222;
+      border: 1px solid #800;
+      border-radius: 0.25rem;
+      margin-bottom: 0.5rem;
+      cursor: pointer;
+    }
+
+
+    .progress-bar {
+        background: repeating-linear-gradient(45deg, #110000, #110000 5px, #220000 5px, #220000 10px);
+        border: 2px dashed #ff0033;
+        height: 20px;
+        border-radius: 2px;
+        overflow: hidden;
+        margin-bottom: 1rem;
+        box-shadow: 0 0 10px #ff0033aa, inset 0 0 5px #ff0033;
+    }
+    .progress-fill {
+        height: 100%;
+        background: linear-gradient(to right, #ff0033, #ff6600);
+        width: 0;
+        animation: glitch-fill 0.4s infinite;
+    }
+
+    .terminal-output {
+        background-color: #000;
+        border: 1px solid #0f0;
+        padding: 1rem;
+        font-size: 0.85rem;
+        width: 90%;
+        max-width: 700px;
+        /*height: 200px;*/
+        overflow-y: auto;
+        color: #00ff00;
+        margin-top: 2rem;
+        box-shadow: 0 0 10px #00ff00aa;
+    }
+
+
+    .body-2 {
+      background: #050505;
+      color: #00ff99;
+      font-family: 'Courier New', monospace;
+      padding: 2rem;
+    }
+    #terminal-final {
+      background-color: #000;
+      padding: 2rem;
+      border: 2px dashed #00ff99;
+      box-shadow: 0 0 20px #00ff99aa;
+      font-size: 0.9rem;
+      white-space: pre-wrap;
+    }
+    .glow-2 {
+      text-shadow: 0 0 8px #00ff99;
+    }
+    .pulse {
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 0.9; }
+      50% { opacity: 0.4; }
+    }
+    .title {
+      font-size: 1.5rem;
+      font-weight: bold;
+      color: #ff0044;
+      margin-bottom: 1.5rem;
+    }
+    .start-btn {
+      background: #ff0044;
+      color: #fff;
+      padding: 1rem 2rem;
+      font-weight: bold;
+      font-size: 1.1rem;
+      margin-top: 2rem;
+      border: none;
+      border-radius: 5px;
+      transition: background 0.3s ease;
+    }
+    .start-btn:hover {
+      background: #cc0033;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-radial flex flex-col items-center justify-start p-6 body-1">
+  <audio id='bg-audio' loop>
+    <source src ='src/audio/dark-ambient-drone-258069.mp3'  type="audio/mpeg">
+  </audio>
+  <audio id="itempick" src="src/audio/itempick1.wav"></audio>
+  <audio id="fala-1" src="src/audio/fala-1.mp3"></audio>
+  <audio id="fala-2" src="src/audio/fala-2.mp3"></audio>
+  <audio id='terminal-output' src="src/audio/terminal-output.wav"></audio>
+  <audio id='warning' src="src/audio/warning.mp3"></audio>
+  <audio id="select" src="src/audio/select.wav"></audio>
+  <audio id='unlock' src="src/audio/unlock.wav"></audio>
+  <audio id='static' src="src/audio/static.wav"></audio>
+
+
+  <main id="main-content">
+    <!-- HEADLINE BRUTAL -->
+  <section class="text-center max-w-4xl mb-12">
+    <h1 class="text-5xl md:text-6xl font-extrabold glitch leading-tight mb-4">⚠️ VOCÊ AINDA TÁ SE SABOTANDO?</h1>
+    <!--<p class="text-xl text-gray-400 glow">Parece que tem uma porra de trava invisível que te impede de sair do lugar, né?
+Bem-vindo ao teu inferno mental.</p>-->
+  </section>
+
+  <!-- COPY PECADO INTEGRADA -->
+  <section class="max-w-3xl mb-12 frame">
+    <h2 class="text-3xl font-bold text-red-500 mb-4">VOCÊ ESTÁ PRESO EM UM SOFTWARE DE FRACASSO</h2>
+    <P class="text-lg text-gray-300 mb-4">Você acorda, trabalha, se sabota e dorme. Repetindo o ciclo. Por quê? Porque seu cérebro roda um <span class="text-yellow-400 font-bold">software de auto-aniquilação</span>.</P>
+    <P class="text-lg text-gray-300 mb-4">Parece que tem uma porra de trava invisível que te impede de sair do lugar, né?</P>
+  <P class="text-lg text-gray-300 mb-4">Bem-vindo ao teu inferno mental.</P>
+    
+  </section>
+
+  <!-- OFERTA + PROVA SOCIAL -->
+  <section class="max-w-3xl mb-12 frame">
+    <h2 class="text-3xl font-bold text-purple-400 mb-4">S.I.M. — SISTEMA DE INVERSÃO MENTAL</h2>
+    <p class="text-lg text-gray-300 mb-4">O S.I.M. — <span class="text-green-400">Sistema de Inversão Mental</span> — é um protocolo clandestino pra reprogramar teu cérebro com afirmações de guerra.  pra transformar tua mente de vítima em arma de dominação..</p>
+    <p class="text-lg text-gray-300 mb-4">+2.300 usuários infiltrados. Depoimentos ocultos. Prints apagados. Gente largando a depressão, dominando ambientes, e ganhando grana só com força mental reprogramada.</p>
+    <p class="text-lg text-red-400 font-bold">Aviso: Esse protocolo não é pra qualquer um. É pra quem quer sair do ciclo de auto-engano e reiniciar o sistema com comando manual.</p>
+  </section>
+
+  <!-- CTA GAMEFICADO -->
+  <section class="max-w-2xl text-center bg-black bg-opacity-70 p-6 rounded-xl shadow-2xl mb-10 border-2 border-red-700">
+    <h3 class="text-2xl font-bold text-yellow-300 mb-4">QUER SABER QUAL O VÍRUS MENTAL QUE TÁ COMENDO TEU SISTEMA?</h3>
+    <p class="text-base text-gray-300 mb-6">Responde 3 perguntas e eu vou te mostrar exatamente a merda que tá instalada no seu cérebro — e como desinstalar com o protocolo S.I.M.</p>
+    <button id='start-diag' class="bg-red-600 hover:bg-red-700 transition px-6 py-4 rounded-2xl text-white text-xl font-bold uppercase">RODAR DIAGNÓSTICO</button>
+    <p class="text-sm text-gray-500 mt-4 italic">⚠️ Aviso: esse teste pode te deixar deconfortável. É o preço da verdade.</p>
+  </section>
+
+
+  </main>
+  
+
+  <!-- CHECKPOINT 1 - QUIZ VISUAL SUJO -->
+  <div id="checkpoint-1" class="checkpoint hidden">
+    <h2 class="text-3xl font-bold text-red-500 mb-4">🔍 INÍCIO DO DIAGNÓSTICO — PERFIL MENTAL</h2>
+    <p class="text-gray-300 mb-6">As respostas a seguir vão revelar o tipo de <span class="text-yellow-400 font-bold">VÍRUS PSICOLÓGICO</span> que infecta tua mente. Atenção: esse conteúdo não é terapêutico. É cirúrgico.</p>
+    <form id="quiz-form-1" class="space-y-4">
+      <fieldset>
+        <legend class="block mb-2 text-lg font-bold">Como você reage quando falha?</legend>
+        <label class="checkbox-label">
+          <input type="radio" name="perfil" value="dominante" required>
+          Me cobro e me saboto mais ainda. Tudo vira autoódio.
+        </label>
+        <label class="checkbox-label">
+          <input type="radio" name="perfil" value="inseguro">
+          Me escondo, finjo que não liguei, mas por dentro quebro inteiro.
+        </label>
+        <label class="checkbox-label">
+          <input type="radio" name="perfil" value="passivo">
+          Nem sei. Já acostumei com a merda. Nem sinto mais.
+        </label>
+      </fieldset>
+      <button type="submit" class="bg-red-600 hover:bg-red-800 transition px-6 py-3 rounded text-white text-lg font-bold uppercase w-full">RODAR ANÁLISE</button>
+      <p class="text-sm text-gray-500 mt-2 italic">⚠️ Este teste registra sinais mentais ocultos. Use por sua conta e risco.</p>
+    </form>
+  </div>
+
+  <!-- CHECKPOINT 1.1 - DIAGNÓSTICO -->
+  <div id="checkpoint-1-1" class="checkpoint hidden">
+    <h2 class="text-3xl font-bold text-green-400 mb-4">🧠 DIAGNÓSTICO</h2>    
+    <p id="res-text-1" class="text-gray-300 mb-6"></p>
+    <p class="text-green-400 text-lg mb-2">🔐 Identidade Validada</p>
+    <p class="text-lg mb-2">Classe Psicológica: <span id="res-class" class="text-yellow-400 font-bold"></span></p>
+    <p class="text-yellow-300 italic mb-2">Fragmento desbloqueado: “Você não é sua mente. Você é quem comanda o código.”</p>
+    <div class="space-y-4">
+      <button id="continue-btn-1" class="bg-yellow-600 hover:bg-yellow-700 transition px-6 py-3 rounded text-black font-bold w-full">CONTINUAR DIAGNÓSTICO</button>
+    </div>
+  </div>
+
+  <!-- CHECKPOINT 2 - QUIZ VISUAL SUJO -->
+  <div id="checkpoint-2" class="checkpoint hidden">
+    <h2 class="text-3xl font-bold text-red-500 mb-4">🔍 VARREDURA MENTAL PROFUNDA</h2>
+    <p class="text-lg text-gray-300 mb-4">Agora que o sistema identificou teu padrão dominante, precisamos acessar a segunda camada: <span class="text-yellow-300">respostas condicionadas e gatilhos ocultos</span>.</p>
+    <form id="quiz-form-2" class="space-y-4">
+      <fieldset>
+        <legend class="block mb-2 text-lg font-bold">Quando está sob pressão intensa, você...</legend>
+        <label class="checkbox-label">
+          <input type="radio" name="perfil" value="controle" required>
+          Tenta manter controle, mas implode por dentro.
+        </label>
+        <label class="checkbox-label">
+          <input type="radio" name="perfil" value="fuga">
+          Foge mentalmente. Se desconecta do momento.
+        </label>
+        <label class="checkbox-label">
+          <input type="radio" name="perfil" value="agressao">
+          Reage com irritação ou impaciência.
+        </label>
+      </fieldset>
+     
+      <button type="submit" class="bg-red-600 hover:bg-red-800 transition px-6 py-3 rounded text-white text-lg font-bold uppercase w-full">RODAR ANÁLISE</button>
+      <p class="text-sm text-gray-500 mt-2 italic">⚠️ Este teste registra sinais mentais ocultos. Use por sua conta e risco.</p>
+    </form>
+  </div>
+
+  <!-- CHECKPOINT 2.1 - DIAGNÓSTICO -->
+  <div id="checkpoint-2-1" class="checkpoint hidden">
+    <h2 class="text-3xl font-bold text-green-400 mb-4">🧠 DIAGNÓSTICO</h2>
+    <p class="text-red-500 font-bold mb-6">⚠️ ALERTA: Atividade neural inconsistente detectada</p>
+  
+    <p id="res-text-2" class="text-gray-300 mb-6"></p>
+     <p class="text-yellow-300 italic mb-2">Fragmento desbloqueado: “Não sou meu medo. Sou quem o programa.”</p>
+    <p class="text-green-400 text-sm mb-4">🔓 Token de acesso gerado: Núcleo de Inversão Mental (nível 2)</p>
+    <div class="space-y-4">
+      <button id="continue-btn-2" class="bg-yellow-600 hover:bg-yellow-700 transition px-6 py-3 rounded text-black font-bold w-full">APROFUNDAR DIAGNÓSTICO</button>
+    </div>
+  </div>
+
+  <!-- CHECKPOINT 3 - O ABISMO INTERNO -->
+  <div id="checkpoint-3" class="checkpoint hidden">
+    <h2 class="text-3xl font-bold text-yellow-300 mb-4">☠️ O ABISMO INTERNO</h2>
+    <p class="text-gray-300 mb-4">Antes de acessar a inversão, confronte a verdade que você mais esconde de si:</p>
+
+    <form id="form-3" class="space-y-4">
+      <label class="checkbox-label">
+        <input type="radio" name="verdade-oculta" value="esquecido" required>
+        ⛓️ Tenho medo de ser esquecido, por isso me esforço demais.
+      </label>
+      <label class="checkbox-label">
+        <input type="radio" name="verdade-oculta" value="desmoronar">
+        🧨 Se eu parar, tudo desmorona.
+      </label>
+      <label class="checkbox-label">
+        <input type="radio" name="verdade-oculta" value="insuficiente">
+        🕳️ Nunca achei que sou suficiente, só aprendi a parecer forte.
+      </label>
+      <button type="submit" class="bg-red-600 hover:bg-red-700 transition px-6 py-3 rounded text-white font-bold w-full">EXTRAIR VERDADE</button>
+    </form>
+  </div>
+
+  <!-- CHECKPOINT 3-1 - EXECUÇÃO DA INVERSÃO -->
+  <div id="checkpoint-3-1" class="checkpoint hidden">
+    <h2 class="text-2xl font-bold text-green-400 mb-6">🔓 Verdade extraída com sucesso</h2>
+
+    <div class="bg-black border border-green-400 p-4 text-green-200 text-sm font-mono mb-6" id="resultado-verdade"></div>
+
+    <div class="mb-4">
+      <p class="text-sm text-gray-400">Fragmento-chave: <span class="text-green-400 italic">“O que você foge controla você. O que você confronta, você domina.”</span></p>
+      <p class="text-sm text-gray-300">Status de confiança: <span class="text-pink-500 font-bold">Comprometimento em execução neural</span></p>
+    </div>
+
+    <button id="iniciar-inversao" class="bg-pink-700 hover:bg-pink-800 transition px-6 py-3 rounded text-white font-bold w-full">FINALIZAR DIAGNÓSTICO E INICIAR INVERSÃO</button>
+  </div>
+
+  <!-- CHECKPOINT 4 ALERTA FINAL -->
+  <div id="checkpoint-4" class="checkpoint hidden">
+    <h2 class="text-3xl font-bold text-red-500 mb-4">⚠️ RISCO DE COLÁPSO PSÍQUICO DETECTADO</h2>
+    <p class="text-gray-300 mb-4">Você está a 1 passo de iniciar a inversão. A partir deste ponto, não há como retornar ao seu antigo código mental.</p>
+
+    <ul class="list-disc pl-6 text-sm text-gray-400 mb-4">
+      <li><span class="text-yellow-300">Objetivo:</span> Destruir padrões baseados em medo e validação externa.</li>
+      <li><span class="text-yellow-300">Riscos:</span> Confrontar verdades e assumir 100% da responsabilidade.</li>
+      <li><span class="text-yellow-300">Processo:</span> Repetição codificada + comando afirmativo + ruptura simbólica.</li>
+      <li><span class="text-yellow-300">Resultado Esperado:</span> Ativação do novo Eu que comanda.</li>
+    </ul>
+
+    <p class="text-red-400 italic mb-4">Apenas continue se estiver pronto para executar a reprogramação completa.</p>
+
+    <button id="confirmar-alerta" class="bg-red-700 hover:bg-red-800 transition px-6 py-3 rounded text-white font-bold w-full">EU ACEITO O COLAPSO DO VELHO EU</button>
+  </div>
+
+  <!-- CHECKPOINT 5 TELA DE DOWNLOAD -->
+
+  <div id="checkpoint-5" class="checkpoint hidden">
+    <h2 class="text-3xl font-bold text-red-400 mb-4">⚠️ ALERTA</h2>
+    <p class="text-lg text-yellow-300 mb-4">Você chegou no núcleo. Agora a inversão será aplicada.</p>
+
+    <div class="mb-4">
+      <p class="text-sm text-gray-400">Fragmento-chave: <span class="text-green-400 italic">“Repito o que me molda. Mudo o que me liberta.”</span></p>
+      <p class="text-sm text-gray-300">Status de confiança: <span class="text-pink-500 font-bold">Comprometimento em execução neural</span></p>
+    </div>
+
+    <div class="progress-bar mt-4">
+      <div class="progress-fill" style="width: 0%;"></div>
+    </div>
+
+    <button id="assumir-controle" class="bg-pink-700 hover:bg-pink-800 transition px-6 py-3 rounded text-white font-bold w-full">INICIALIZAR INVERSÃO E ASSUMIR CONTROLE</button>
+  </div>
+
+  <!-- TERMINAL -->
+
+  <div class="terminal-output hidden" id="terminal"></div>
+
+  <div id='terminal-final' class="hidden">
+    <div class="title pulse">EXECUTANDO PROTOCOLO_P.S.L...</div>
+
+    🧠 <span class="glow-2">Alerta de sistema:</span>
+    Você está prestes a acessar um documento de engenharia reversa psíquica. CODINOME: PODER SEM LIMITES
+    Não é um curso. Não é autoajuda.
+    É um <strong>ritual de reprogramação bruta</strong>, feito para rasgar os comandos que sabotam sua mente.
+
+    <br>
+    🧩 <span class="glow-2">O QUE VOCÊ VAI RECEBER:</span>
+
+    1. <strong>Protocolo P.S.L</strong>
+      Material clandestino que te guiará pelos sete passos de poder para reprogramar tua mente para o sucesso.
+
+    2. <strong>Domínio Absoluto</strong>
+      Você conhecerá os sete vetores de poder e como dominá-los.</strong>
+    
+    3. <strong>Reinstalação de Crenças de Poder</strong>
+      Você terá acesso a um set de áudios clandestinos que se ouvidos do jeito certo vão literalmente desistalar as crenças que te limitam.
+
+    4. <strong>Comportamento de Execução Fria</strong>  
+       Você vai parar de procrastinar e começar a executar om precisão de sniper mental.
+
+    5. <strong>CONSCIÊNCIA DOS MECANISMOS INVISÍVEIS</strong>
+    Você vai enxergar o código-fonte das tuas autosabotagens. E vai poder alterá-lo.
+
+    <br>
+    Este protocolo não foi criado para confortar.
+    Ele foi <span class="glow-2">codificado para confrontar</span>.
+    Cada página é uma linha de código que colide com as crenças que você herdou, absorveu ou aceitou sem perceber.
+
+    <br>
+    Se você sente medo ao continuar, parabéns. O seu sabotador acaba de perceber que será exposto.
+    
+
+
+    <a href="https://pay.kiwify.com.br/Lf6zzgo" class="start-btn">OBTER O PODER</a>
+  </div>
+
+
+  <script>
+    const bgAudio = document.getElementById('bg-audio');
+    const fala1 = document.getElementById('fala-1');
+    const fala2 = document.getElementById('fala-2');
+    const warning = document.getElementById('warning');
+    const select = document.getElementById('select');
+    const unlock = document.getElementById('unlock');
+    const terminalOutput = document.getElementById('terminal-output');
+    const static = document.getElementById('static');
+
+
+
+    const mainContent = document.getElementById('main-content');
+    const startDiag = document.getElementById('start-diag');
+    const itempick = document.getElementById('itempick');
+    const form_1 = document.getElementById('quiz-form-1');
+    const checkpoint1 = document.getElementById('checkpoint-1');
+    const checkpoint1_1 = document.getElementById('checkpoint-1-1');
+    const checkpoint2 = document.getElementById('checkpoint-2');
+
+    let resText1 = checkpoint1_1.querySelector('#res-text-1');
+    let resClass = checkpoint1_1.querySelector('#res-class');
+    let continueBtn_1 = document.querySelector("#continue-btn-1");
+
+    const submitForm1 = form_1.querySelector('[type="submit"]');
+
+    startDiag.addEventListener('click', function() {
+      bgAudio.play();
+      fala1.play();
+
+      mainContent.classList.add('hidden');
+      checkpoint1.classList.remove('hidden');
+    });
+    
+
+    form_1.addEventListener('submit', function (e) {
+      itempick.play();
+      
+      e.preventDefault();
+      const perfil = document.querySelector('input[name="perfil"]:checked')?.value;
+
+      let texto = '';
+      let _class;
+      if (perfil === 'dominante') {
+        texto = 'Você é um executor com um vírus de autocobrança extrema. Sua mente exige comando manual e reinicialização imediata.';
+        _class = "Executor Inconsciente";
+      } else if (perfil === 'inseguro') {
+        texto = 'Seu cérebro está corrompido pela dúvida. A falha constante te afundou em loops de auto-sabotagem.';
+        _class = 'Espectador Mascarado'
+
+
+      } else {
+        texto = 'Você foi reduzido a modo espectador. Sua mente opera no piloto automático da apatia. O resete é urgente.';
+        _class = 'Zumbi Funcional'
+      }
+
+      resClass.textContent = _class
+      resText1.textContent = texto;
+      
+
+      checkpoint1.classList.add('hidden');
+      checkpoint1_1.classList.remove('hidden');
+      
+    });
+
+    continueBtn_1.addEventListener('click', function() {
+      itempick.play();
+        
+        checkpoint1_1.classList.add('hidden');
+        checkpoint2.classList.remove('hidden');
+    })
+  </script>
+
+  <script>
+    const form_2 = document.getElementById('quiz-form-2');
+    const checkpoint2_1 = document.getElementById('checkpoint-2-1');
+    const checkpoint3 = document.getElementById('checkpoint-3');
+    const resText2 = document.querySelector('#res-text-2');
+    const continueBtn_2 = document.querySelector("#continue-btn-2");    
+
+    form_2.addEventListener('submit', function (e) {
+      itempick.play();
+      e.preventDefault();
+
+      const perfil = document.querySelector('input[name="perfil"]:checked')?.value;
+
+      let texto = '';
+      if (perfil === 'controle') {
+        texto = 'Você mantém a fachada da firmeza, mas sua estrutura interna está saturada. Seu maior inimigo é o silêncio emocional.';
+      } else if (perfil === 'fuga') {
+        texto = 'Você utiliza o desligamento como escudo. Essa desconexão te protege, mas também te isola do avanço real.';
+      } else {
+        texto = 'Sua mente usa a defesa da ofensiva. A reatividade te dá a ilusão de poder, mas esconde tua real vulnerabilidade.';
+      }
+
+      resText2.textContent = texto;
+
+      checkpoint2.classList.add('hidden');
+      checkpoint2_1.classList.remove('hidden');
+    });
+
+    continueBtn_2.addEventListener('click', function() {
+      itempick.play();
+        fala2.play();
+        checkpoint2_1.classList.add('hidden');
+        checkpoint3.classList.remove('hidden');
+    });
+  </script>
+
+  <script>
+    const form3 = document.getElementById('form-3');
+    const checkpoint3_1 = document.getElementById('checkpoint-3-1');
+    const checkpoint4 = document.getElementById('checkpoint-4');
+    const resultadoVerdade = document.getElementById('resultado-verdade');
+    const iniciarInversao = document.querySelector("#iniciar-inversao");
+
+    form3.addEventListener('submit', function (e) {
+      unlock.play();
+        e.preventDefault();
+        const resposta = document.querySelector('input[name="verdade-oculta"]:checked')?.value;
+        let feedback = '';
+
+        if (resposta === 'esquecido') {
+            feedback = '🧠 COMANDO: Você não será lembrado por se matar de trabalhar. Será lembrado por ser inabalável.';
+        } else if (resposta === 'desmoronar') {
+            feedback = '🧠 COMANDO: Pausar não é colapso. Pausar é reiniciar o sistema com consciência.';
+        } else if (resposta === 'insuficiente') {
+            feedback = '🧠 COMANDO: A força verdadeira não performa. Ela ocupa espaço com presença.';
+        }
+
+        resultadoVerdade.innerHTML = feedback;
+        checkpoint3.classList.add('hidden');
+        checkpoint3_1.classList.remove('hidden');
+    
+    });
+
+    iniciarInversao.addEventListener('click', function () {
+      itempick.play();
+        warning.play();
+        checkpoint3_1.classList.add('hidden');
+        checkpoint4.classList.remove('hidden');
+    });
+
+  </script>
+
+  <script>
+    const confirmarAlerta = document.getElementById('confirmar-alerta');
+    const checkpoint5 = document.getElementById('checkpoint-5');
+    const terminal = document.getElementById('terminal');
+
+    confirmarAlerta.addEventListener('click', function() {
+      itempick.play();
+      checkpoint4.classList.add('hidden');
+      checkpoint5.classList.remove('hidden');
+    });
+
+  </script>
+
+  <script>
+    const terminalFinal = document.getElementById('terminal-final');
+    const body = document.querySelector('body');
+
+    const assumirControle = document.getElementById('assumir-controle');
+
+    assumirControle.addEventListener('click', function () {
+      itempick.play();
+        animarBarraProgresso();
+    });
+
+    const comandos = [
+        'Executando: reprogramação_neural.sh',
+        'Sistema de crença detectado..',
+        'Carregando núcleo da autoimagem..',
+        'Iniciando desconstrução do script mental..',
+        'Executando: /neural/reset --force',
+        'Importando protocolo: S.I.M',
+        'Reescrevendo drivers de confiança..',        
+        'Execução em andamento █████░░░░░',
+        'Execução em andamento ████████░░',
+        'Execução finalizada ✔',
+    ]
+
+    function animarBarraProgresso(valorFinal = 100, duracao = 2000) {
+        const barra = document.querySelector('.progress-fill');
+        let largura = 0;
+        const incremento = valorFinal / (duracao / 10);
+
+        const intervalo = setInterval(() => {
+        largura += incremento;
+        if (largura >= valorFinal) {
+            largura = valorFinal;
+            clearInterval(intervalo);
+            checkpoint5.classList.add('hidden');
+
+            setTimeout(function(){
+                terminal.classList.remove('hidden');
+                executarTerminal();
+
+            }, 1000);
+        }
+            barra.style.width = `${largura}%`;
+        }, 10);
+        
+    }
+
+
+    function digitarComando(texto, delay = 20) {
+      
+        return new Promise(resolve => {
+         
+            let i = 0;
+            const intervalo = setInterval(() => {
+                if (i < texto.length) {
+                  terminalOutput.play();
+                    terminal.innerHTML += texto.charAt(i);
+                    i++;
+                }   else {
+                clearInterval(intervalo);
+                terminal.innerHTML += '<br>'; // nova linha
+                resolve();
+                }
+            }, delay);
+        });
+    }
+
+    async function executarTerminal() {
+        for (const cmd of comandos) {
+            await digitarComando(cmd);
+        }
+
+        setTimeout(function() {
+          body.classList.remove('min-h-screen', 'bg-radial', 'flex', 'flex-col', 'items-center', 'justify-start', 'p-6', 'body-1');
+          body.classList.add('body-2');
+          static.play();
+          terminal.classList.add('hidden');
+          terminalFinal.classList.remove('hidden');
+
+
+        }, 2000)
+    }  
+
+
+  </script>
+  
+</body>
+</html>

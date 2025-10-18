@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>S.I.M. — Sistema de Inversão Mental</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+  <style>
+    body {
+      background: #0a0a0a;
+      color: #e2e2e2;
+      font-family: 'Courier New', monospace;
+    }
+    .bg-radial {
+      background: radial-gradient(circle at top left, #4b0082, #000);
+    }
+    .glitch {
+      color: #f00;
+      text-shadow: 1px 0 #0ff, -1px 0 #0f0;
+    }
+    .glow {
+      text-shadow: 0 0 5px #0ff, 0 0 10px #0ff;
+    }
+    .hidden { display: none; }
+    .frame {
+      border: 2px dashed #ff0000;
+      padding: 1rem;
+      margin-bottom: 2rem;
+      background: rgba(255, 0, 0, 0.1);
+    }
+    .checkpoint {
+      background: #111111;
+      border: 2px solid #550000;
+      padding: 2rem;
+      margin-top: 2rem;
+      max-width: 600px;
+      border-radius: 0.5rem;
+      box-shadow: 0 0 20px #ff0000aa;
+    }
+    .checkbox-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem;
+      background: #222;
+      border: 1px solid #800;
+      border-radius: 0.25rem;
+      margin-bottom: 0.5rem;
+      cursor: pointer;
+    }
+    .progress-bar {
+      background-color: #222;
+      border: 1px solid #0ff;
+      height: 20px;
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 1rem;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(to right, #00ffff, #00ccff);
+      width: 0;
+      transition: width 0.5s ease-in-out;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-radial flex flex-col items-center justify-start p-6">
+
+  <!-- CHECKPOINT 4 - EXECUÇÃO DA INVERSÃO -->
+  <div id="checkpoint-4" class="checkpoint">
+    <h2 class="text-3xl font-bold text-purple-400 mb-4">🧬 CHECKPOINT 4 — EXECUÇÃO DA INVERSÃO</h2>
+    <p class="text-lg text-yellow-300 mb-4">Você chegou no núcleo. Agora a inversão será aplicada.</p>
+
+    <div class="mb-4">
+      <p class="text-sm text-gray-400">Fragmento-chave: <span class="text-green-400 italic">“Você não é sua mente. Você é quem comanda o código.”</span></p>
+      <p class="text-sm text-gray-300">Status de confiança: <span class="text-pink-500 font-bold">Comprometimento em execução neural</span></p>
+    </div>
+
+    <div class="bg-black border border-green-400 p-4 text-green-200 text-sm font-mono mb-6">
+      <p class="mb-2">Executando: <span class="text-yellow-300">reprogramação_neural.sh</span></p>
+      <p>▶️ Comando 1: “Afirmação positiva instalada: EU NÃO DEPENDO DE VALIDAÇÃO EXTERNA”</p>
+      <p>▶️ Comando 2: “Nova identidade reconhecida: AUTORRESPONSÁVEL ATIVO”</p>
+      <p>▶️ Comando 3: “Espelho mental quebrado. Autoimagem redefinida.”</p>
+    </div>
+
+    <p class="text-gray-300 mb-4">Sinta os códigos rodando. Eles estão sendo executados com base no que foi extraído do teu sistema nos checkpoints anteriores.</p>
+
+    <button class="bg-pink-700 hover:bg-pink-800 transition px-6 py-3 rounded text-white font-bold w-full">FINALIZAR INVERSÃO E ASSUMIR CONTROLE</button>
+  </div>
+
+  <script>
+    // Ativar Checkpoint 4 manualmente para testes
+    document.addEventListener('DOMContentLoaded', function () {
+      const iniciarInversao = document.getElementById('iniciar-inversao');
+      const checkpoint4 = document.getElementById('checkpoint-4');
+      const checkpoint3 = document.getElementById('checkpoint-3');
+
+      if (iniciarInversao) {
+        iniciarInversao.addEventListener('click', function () {
+          checkpoint3.classList.add('hidden');
+          checkpoint4.classList.remove('hidden');
+        });
+      }
+    });
+  </script>
+</body>
+</html>
