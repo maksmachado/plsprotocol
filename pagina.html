@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Criaturas do Fundo do Mar – eBook Infantil</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@400;600;700&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --blue-1:#0ea5e9; /* sky */
+      --blue-2:#0284c7; /* deep */
+      --teal:#22d3ee;   /* accent */
+      --sand:#fff6e5;   /* bg */
+      --bubble:#ffffffcc;
+      --ink:#0b2545;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0; background:linear-gradient(180deg,#e0f7ff 0%, #bfeaff 35%, #9fd7ff 70%, #79c0ff 100%);
+      font-family:"Nunito", system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color:var(--ink);
+    }
+    .container{
+      min-height:100dvh; display:grid; place-items:center; padding:24px; position:relative; overflow:hidden;
+    }
+    /* Bubbles */
+    .bubble{position:absolute; border-radius:50%; background:var(--bubble); filter:blur(0.2px); animation:rise 16s linear infinite; opacity:.9}
+    .bubble:nth-child(1){width:12px;height:12px; left:10%; bottom:-10%; animation-duration:14s}
+    .bubble:nth-child(2){width:20px;height:20px; left:25%; bottom:-12%; animation-duration:18s}
+    .bubble:nth-child(3){width:18px;height:18px; left:40%; bottom:-15%; animation-duration:15s}
+    .bubble:nth-child(4){width:14px;height:14px; left:60%; bottom:-18%; animation-duration:20s}
+    .bubble:nth-child(5){width:10px;height:10px; left:80%; bottom:-16%; animation-duration:17s}
+    @keyframes rise{0%{transform:translateY(0) scale(1)} 100%{transform:translateY(-120vh) scale(1.1); opacity:.2}}
+
+    /* Card */
+    .card{
+      width:min(960px,94vw); background:rgba(255,255,255,.9); border-radius:28px; box-shadow:0 20px 60px rgba(2, 132, 199,.25);
+      display:grid; grid-template-columns:1fr; gap:20px; padding:28px; position:relative; z-index:2; backdrop-filter: blur(6px);
+    }
+    @media (min-width:900px){ .card{grid-template-columns:1.1fr 1fr; padding:36px; gap:28px} }
+
+    .tag{display:inline-block; padding:.35rem .75rem; border-radius:999px; background:#e6f7ff; color:#0369a1; font-weight:800; letter-spacing:.4px; text-transform:uppercase; font-size:.75rem}
+    h1{font-family:"Baloo 2", cursive; line-height:1.05; margin:10px 0 8px; font-size:clamp(1.8rem, 2.6vw + 1.2rem, 3rem); color:#044e7c}
+    p.lead{font-size:clamp(1rem, .6vw + .85rem, 1.25rem); color:#0b3b66; margin:0 0 14px}
+
+    .cover-wrap{display:grid; place-items:center; padding:12px}
+    .cover{
+      width:min(420px,80vw); aspect-ratio:3/4; border-radius:18px; overflow:hidden; background:white; box-shadow:0 12px 30px rgba(4,78,124,.25);
+      border:6px solid #ffffff;
+    }
+
+    .cta{
+      display:flex; gap:12px; flex-wrap:wrap; align-items:center; margin-top:4px
+    }
+    .btn{appearance:none; border:0; padding:14px 22px; border-radius:16px; font-weight:800; cursor:pointer; transition:.2s transform ease, .2s box-shadow ease; text-decoration:none; display:inline-flex; gap:10px; align-items:center}
+    .btn-primary{background:linear-gradient(180deg, #38bdf8 0%, #0284c7 100%); color:white; box-shadow:0 8px 20px rgba(2,132,199,.4)}
+    .btn-primary:hover{transform:translateY(-2px); box-shadow:0 12px 26px rgba(2,132,199,.5)}
+    .btn-ghost{background:transparent; color:#075985}
+
+    .bullets{display:grid; gap:8px; margin:12px 0 0; padding:0; list-style:none}
+    .bullets li{display:flex; gap:10px; align-items:flex-start}
+    .bullets .dot{width:14px; height:14px; border-radius:50%; background:conic-gradient(from 0deg, #22d3ee, #38bdf8, #0ea5e9, #22d3ee); margin-top:6px}
+
+    /* Waves footer */
+    .waves{position:absolute; inset:auto 0 0 0; height:140px; z-index:1}
+    .waves svg{display:block; width:100%; height:100%}
+
+    /* Tiny helper */
+    .tiny{opacity:.75; font-size:.9rem}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- floating bubbles -->
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+    <div class="bubble"></div>
+
+    <article class="card" role="main" aria-label="Landing page do eBook Criaturas do Fundo do Mar">
+      <div>
+        <span class="tag">eBook Infantil</span>
+        <h1>Criaturas do Fundo do Mar</h1>
+        <p class="lead">Um livrinho fofo com ilustrações para <strong>colorir</strong>, curiosidades simples e atividades para crianças pequenas explorarem o oceano com golfinhos, polvos, cavalos-marinhos e muito mais.</p>
+        <ul class="bullets" aria-label="Benefícios">
+          <li><span class="dot" aria-hidden="true"></span> 20 páginas para colorir, do fácil ao intermediário.</li>
+          <li><span class="dot" aria-hidden="true"></span> Impressão em casa em A4 ou Carta.</li>
+          <li><span class="dot" aria-hidden="true"></span> Bônus: jogo dos 7 erros marinho.</li>
+        </ul>
+
+        <div class="cta">
+          <a class="btn btn-primary" href="ebook-criaturas-do-mar.pdf" download>
+            <!-- download icon -->
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path d="M12 3v10m0 0 4-4m-4 4-4-4M5 21h14" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Baixar eBook (PDF)
+          </a>
+          <a class="btn btn-ghost tiny" href="#preview">Ver páginas de exemplo</a>
+        </div>
+      </div>
+
+      <div class="cover-wrap">
+        <!-- Capa inline (SVG) para evitar depender de imagem externa) -->
+        <div class="cover" aria-label="Capa do eBook">
+          <svg viewBox="0 0 600 800" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="ttl desc">
+            <title id="ttl">Capa – Criaturas do Fundo do Mar</title>
+            <desc id="desc">Capa colorida com criaturas marinhas em estilo infantil</desc>
+            <defs>
+              <linearGradient id="g1" x1="0" x2="0" y1="0" y2="1">
+                <stop offset="0%" stop-color="#7dd3fc"/>
+                <stop offset="100%" stop-color="#0284c7"/>
+              </linearGradient>
+              <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+                <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0b2545" flood-opacity="0.25"/>
+              </filter>
+            </defs>
+            <rect width="600" height="800" rx="24" fill="url(#g1)"/>
+
+            <!-- bolhas -->
+            <g fill="#ffffff" fill-opacity="0.75">
+              <circle cx="80" cy="100" r="12"/>
+              <circle cx="110" cy="130" r="8"/>
+              <circle cx="500" cy="160" r="10"/>
+              <circle cx="520" cy="190" r="6"/>
+            </g>
+
+            <!-- Título -->
+            <text x="50%" y="140" text-anchor="middle" font-family="'Baloo 2', 'Nunito', sans-serif" font-weight="800" font-size="42" fill="#fff" filter="url(#shadow)">Criaturas do Fundo do Mar</text>
+            <text x="50%" y="180" text-anchor="middle" font-family="'Nunito', sans-serif" font-weight="700" font-size="20" fill="#e0f2fe" opacity="0.95">Para Colorir & Aprender</text>
+
+            <!-- Peixinhos -->
+            <g transform="translate(60,320)">
+              <g filter="url(#shadow)">
+                <ellipse cx="120" cy="60" rx="70" ry="40" fill="#22d3ee"/>
+                <polygon points="50,60 10,40 10,80" fill="#06b6d4"/>
+                <circle cx="150" cy="50" r="6" fill="#0b2545"/>
+              </g>
+            </g>
+            <g transform="translate(310,380)">
+              <g filter="url(#shadow)">
+                <ellipse cx="120" cy="60" rx="70" ry="40" fill="#fca5a5"/>
+                <polygon points="50,60 10,40 10,80" fill="#fb7185"/>
+                <circle cx="150" cy="50" r="6" fill="#0b2545"/>
+              </g>
+            </g>
+
+            <!-- Estrela-do-mar -->
+            <g transform="translate(180,520)" filter="url(#shadow)">
+              <path d="M60 0 L75 40 L120 45 L85 70 L95 115 L60 92 L25 115 L35 70 L0 45 L45 40 Z" fill="#fde68a"/>
+            </g>
+
+            <!-- Polvo simples -->
+            <g transform="translate(380,520)" filter="url(#shadow)">
+              <circle cx="40" cy="40" r="40" fill="#c4b5fd"/>
+              <g fill="#a78bfa">
+                <rect x="-5" y="75" width="20" height="14" rx="7"/>
+                <rect x="15" y="78" width="20" height="14" rx="7"/>
+                <rect x="35" y="76" width="20" height="14" rx="7"/>
+                <rect x="55" y="78" width="20" height="14" rx="7"/>
+              </g>
+              <circle cx="28" cy="38" r="6" fill="#0b2545"/>
+              <circle cx="52" cy="38" r="6" fill="#0b2545"/>
+            </g>
+
+            <!-- rodapé -->
+            <text x="50%" y="760" text-anchor="middle" font-family="'Nunito', sans-serif" font-weight="700" font-size="16" fill="#e0f2fe">Idades 3–8 • 20 páginas • PDF</text>
+          </svg>
+        </div>
+      </div>
+    </article>
+
+    <!-- Waves footer -->
+    <div class="waves" aria-hidden="true">
+      <svg viewBox="0 0 1440 320" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <path fill="#7dd3fc" fill-opacity="1" d="M0,256L80,234.7C160,213,320,171,480,154.7C640,139,800,149,960,160C1120,171,1280,181,1360,186.7L1440,192L1440,320L1360,320C1280,320,1120,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z"></path>
+        <path fill="#60a5fa" fill-opacity="1" d="M0,288L80,272C160,256,320,224,480,192C640,160,800,128,960,138.7C1120,149,1280,203,1360,229.3L1440,256L1440,320L1360,320C1280,320,1120,320,960,320C800,320,640,320,480,320C320,320,160,320,80,320L0,320Z"></path>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Preview âncora (opcional) -->
+  <section id="preview" style="padding: 36px 24px 80px; max-width: 960px; margin: 0 auto;">
+    <h2 style="font-family:'Baloo 2', cursive; color:#044e7c; margin:0 0 12px;">Páginas de exemplo</h2>
+    <p style="margin:0 0 18px; color:#0b3b66">Substitua as imagens abaixo por miniaturas das páginas do seu PDF.</p>
+    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:16px;">
+      <div style="aspect-ratio:3/4; background:white; border-radius:12px; box-shadow:0 8px 18px rgba(4,78,124,.15); display:grid; place-items:center; color:#0369a1; font-weight:800;">Página 1</div>
+      <div style="aspect-ratio:3/4; background:white; border-radius:12px; box-shadow:0 8px 18px rgba(4,78,124,.15); display:grid; place-items:center; color:#0369a1; font-weight:800;">Página 2</div>
+      <div style="aspect-ratio:3/4; background:white; border-radius:12px; box-shadow:0 8px 18px rgba(4,78,124,.15); display:grid; place-items:center; color:#0369a1; font-weight:800;">Página 3</div>
+      <div style="aspect-ratio:3/4; background:white; border-radius:12px; box-shadow:0 8px 18px rgba(4,78,124,.15); display:grid; place-items:center; color:#0369a1; font-weight:800;">Página 4</div>
+    </div>
+  </section>
+</body>
+</html>
